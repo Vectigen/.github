@@ -1,28 +1,42 @@
-# Vectigen
+<p align="center">
+  <a href="https://github.com/Vectigen/starel">
+    <img src="https://raw.githubusercontent.com/Vectigen/.github/c5b789f4738ecdc32a490fdce5cf47005f55c60b/assets/vectigen.png" alt="Vectigen" width="100%">
+  </a>
+</p>
 
-Causal inference + simulation for (exo)planetary science
+<p align="center"><strong>Causal inference and simulation for exoplanet science.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/Vectigen/starel">STAREL</a> &nbsp;·&nbsp;
+  <a href="https://starel.readthedocs.io/en/latest/">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Vectigen/starel/blob/main/RESEARCH.md">Research&nbsp;report</a> &nbsp;·&nbsp;
+  <a href="https://pypi.org/project/starel/">PyPI</a>
+</p>
 
 **What can we learn about a distant world from the light we collect?**
 
-A spectrum can change because of clouds in an atmosphere, light from an unseen companion, or a shift in the instrument’s response. We compare paired simulations of the same source under different observing conditions and modelling assumptions. Because we know what went into each simulated world, we can measure how far each change pushes our estimates of temperature and composition from the truth.
+A cool companion hidden in the glare of a star can change the temperature we infer from its spectrum. At Vectigen, we simulate the same source twice, change what reaches the detector and track which conclusions survive.
 
-### [STAREL](https://github.com/Vectigen/starel)
+## [STAREL](https://github.com/Vectigen/starel)
 
-The [Stellar and Atmospheric Retrieval Evaluation Library](https://starel.readthedocs.io/en/latest/) tests how reliably we can infer temperature and composition from spectra.
+The [Stellar and Atmospheric Retrieval Evaluation Library](https://starel.readthedocs.io/en/latest/) is a Python toolkit for testing how reliably we can infer temperature and composition from spectra.
 
-Two experiments illustrate why we test both the model and the observation.
+```bash
+pip install starel
+```
 
-- **Can a steadier estimate be less accurate?** In [simulated exoplanet spectra](https://github.com/Vectigen/starel/tree/main/examples/opacity_pairs), opacity and noise changed together. A model trained to give consistent answers across paired spectra shifted its carbon-to-oxygen estimate 22.7% less on average than a model trained on the pooled data. Its error increased in all four held-out groups.
-- **Is a second view worth the photons?** In a [simulation of unresolved brown dwarf pairs](https://github.com/Vectigen/starel/blob/main/RESEARCH.md), rotating the field between exposures improved temperature estimates when the pair’s direction was known and the optics stayed stable. A change in the instrument’s response made single objects look like pairs.
+### Three experiments to explore
 
-### Research programme
+**When does a second view help?** In simulations of unresolved brown dwarfs, rotating the field reduced mean temperature error from **64.0 to 46.7 K** for the same photon budget. We knew the direction of the pair and held the optics stable. When the receiver’s response changed between views, the method flagged 1,112 of 1,152 single sources as pairs. [Explore field rotation](https://github.com/Vectigen/starel#field-rotation)
 
-[Noether Labs](https://github.com/noetherlabs) studies how to calibrate and control optical systems with limited light. Vectigen asks which measurements would most improve what we can infer about the source.
+**Can a steadier estimate be less accurate?** We changed opacity and noise together in simulated exoplanet spectra. Paired training reduced the average change in the inferred carbon-to-oxygen ratio by **22.7%** compared with pooled training. Error rose in all four held-out groups. [Inspect the paired spectra](https://github.com/Vectigen/starel/tree/main/examples/opacity_pairs)
 
-We plan to pursue three questions.
+**Do the same trials succeed?** Adding a companion took one method from 914 successful temperature intervals to 913. Matching the same 1,152 simulated trials revealed **128 losses and 127 gains**. [Recount the trials with Second Look](https://github.com/Vectigen/starel/tree/main/examples/second_look)
 
-1. **Atmospheric composition.** Which molecular signatures survive changes in cloud physics, opacity data and contamination from nearby sources?
-2. **Observing strategy.** Given a fixed photon budget, when should we repeat an exposure, change the viewing geometry or spend photons on calibration?
-3. **Tests on the sky.** Can we predict when a retrieval will fail on real observations? We aim to start with known binaries, hiding the resolved measurements until we have estimated each component’s temperature from their combined light.
+## Research programme
 
-[Compare model predictions](https://github.com/Vectigen/starel/tree/main/examples/comparison) · [Reproduce the observing experiments](https://github.com/Vectigen/starel/blob/main/RESEARCH.md#reproduce-the-experiments)
+We want to know which molecular signatures survive changes in cloud physics, how to split a fixed photon budget between observation and calibration, and when a retrieval will fail on the sky. Our proposed test uses known binaries. We would estimate each component’s temperature from their combined light, then unblind the resolved measurements.
+
+[Noether Labs](https://github.com/noetherlabs) studies how to calibrate and control the optics. Vectigen studies what those measurements let us infer about the source.
+
+[Compare predictions](https://github.com/Vectigen/starel#quick-start) · [Reproduce the observing experiments](https://github.com/Vectigen/starel/blob/main/RESEARCH.md#reproduce-the-experiments)
